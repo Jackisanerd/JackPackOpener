@@ -62,6 +62,13 @@ button{
     z-index:100;
 }
 
+.card-title sup,
+.catalogName sup{
+    font-size: 0.65em;
+    line-height: 0;
+    vertical-align: super;
+}
+
 #openScreen{
     position:absolute;
     inset:0;
@@ -276,7 +283,20 @@ button{
     margin-bottom:50px;
 }
 
-#catalogGrid{
+.catalogSection{
+    max-width:1200px;
+    margin:0 auto 60px;
+}
+
+.catalogSectionTitle{
+    font-size:54px;
+    text-align:center;
+    margin-bottom:24px;
+    padding-bottom:8px;
+    border-bottom:3px solid black;
+}
+
+.catalogSectionGrid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
     gap:25px;
@@ -358,6 +378,10 @@ button{
         font-size:34px;
         bottom:15px;
     }
+
+    .catalogSectionTitle{
+        font-size:40px;
+    }
 }
 </style>
 </head>
@@ -408,64 +432,87 @@ button{
 <script>
 
 const cards = [
-    { id: 1, name: "DON'T SUBSCRIBE", image: "1.png", chance: 2.83333, owned: 0 },
-    { id: 2, name: "EJSAFC", image: "2.png", chance: 2.83333, owned: 0 },
-    { id: 3, name: "GEOGRAPHY STUFF", image: "3.png", chance: 2.83333, owned: 0 },
-    { id: 4, name: "NO CONTEXT JACKSUCKSATLIFE", image: "4.png", chance: 2.83333, owned: 0 },
-    { id: 5, name: "jackmasseywelsh", image: "5.png", chance: 2.83333, owned: 0 },
-    { id: 6, name: "jacksepic youtubechannel fullof funtimes andfunhirickx", image: "6.png", chance: 2.83333, owned: 0 },
-    { id: 7, name: "I'M not typing that", image: "7.png", chance: 2.83333, owned: 0 },
-    { id: 8, name: "Jacksucksatclips", image: "8.png", chance: 2.83333, owned: 0 },
-    { id: 9, name: "Jacksucksat espanol", image: "9.png", chance: 2.83333, owned: 0 },
-    { id: 10, name: "jacksucksat geography", image: "10.png", chance: 2.83333, owned: 0 },
-    { id: 11, name: "jacksucksatlife (i couldn't find a good picture)", image: "11(life).png", chance: 2.83333, owned: 0 },
-    { id: 12, name: "samsmellsof apricots", image: "12.png", chance: 2.83333, owned: 0 },
-    { id: 13, name: "pretty woman kitchen", image: "13.png", chance: 2.83333, owned: 0 },
-    { id: 14, name: "Turdboi420", image: "14.png", chance: 2.83333, owned: 0 },
-    { id: 15, name: "Banana Warfare", image: "15.png", chance: 2.83333, owned: 0 },
-    { id: 16, name: "Count jackular", image: "16.png", chance: 2.83333, owned: 0 },
-    { id: 17, name: "Ducks with guns", image: "17.png", chance: 2.83333, owned: 0 },
-    { id: 18, name: "Hacker trolling", image: "18.png", chance: 2.83333, owned: 0 },
-    { id: 19, name: "play button saga", image: "19.png", chance: 2.83333, owned: 0 },
-    { id: 20, name: "Captain kong", image: "20.png", chance: 2.83333, owned: 0 },
-    { id: 21, name: "editor becky", image: "21.png", chance: 2.83333, owned: 0 },
-    { id: 22, name: "editor kai", image: "22.png", chance: 2.83333, owned: 0 },
-    { id: 23, name: "Jack & Becky", image: "23.png", chance: 2.83333, owned: 0 },
-    { id: 24, name: "JacksucksatMc", image: "24.png", chance: 2.83333, owned: 0 },
-    { id: 25, name: "pink hair Jack", image: "25.png", chance: 2.83333, owned: 0 },
-    { id: 26, name: "my ultimate youtube goal", image: "26.png", chance: 2.83333, owned: 0 },
-    { id: 27, name: "Traffic Cone Becky (Signed!)", image: "27.png", chance: 2.83333, owned: 0 },
-    { id: 28, name: "100m award in space", image: "28.png", chance: 2.83333, owned: 0 },
-    { id: 29, name: "the attic tour", image: "29.png", chance: 2.83333, owned: 0 },
-    { id: 30, name: "big daddy (rare)", image: "30.png", chance: 2.83333, owned: 0 },
+  { id: 1, pack: "Jack Pack", name: "DON'T SUBSCRIBE", image: "1.png", chance: 2.5, owned: 0 },
+  { id: 2, pack: "Jack Pack", name: "EJSAFC", image: "2.png", chance: 2.5, owned: 0 },
+  { id: 3, pack: "Jack Pack", name: "GEOGRAPHY STUFF", image: "3.png", chance: 2.5, owned: 0 },
+  { id: 4, pack: "Jack Pack", name: "NO CONTEXT JACKSUCKSATLIFE", image: "4.png", chance: 2.5, owned: 0 },
+  { id: 5, pack: "Jack Pack", name: "jackmasseywelsh", image: "5.png", chance: 2.5, owned: 0 },
+  { id: 6, pack: "Jack Pack", name: "jacksepic youtubechannel fullof funtimes andfunhirickx", image: "6.png", chance: 2.5, owned: 0 },
+  { id: 7, pack: "Jack Pack", name: "I'M not typing that", image: "7.png", chance: 2.5, owned: 0 },
+  { id: 8, pack: "Jack Pack", name: "Jacksucksatclips", image: "8.png", chance: 2.5, owned: 0 },
+  { id: 9, pack: "Jack Pack", name: "Jacksucksat espanol", image: "9.png", chance: 2.5, owned: 0 },
+  { id: 10, pack: "Jack Pack", name: "jacksucksat geography", image: "10.png", chance: 2.5, owned: 0 },
+  { id: 11, pack: "Jack Pack", name: "jacksucksatlife (i couldn't find a good picture)", image: "11(life).png", chance: 2.5, owned: 0 },
+  { id: 12, pack: "Jack Pack", name: "samsmellsof apricots", image: "12.png", chance: 2.5, owned: 0 },
+  { id: 13, pack: "Jack Pack", name: "pretty woman kitchen", image: "13.png", chance: 2.5, owned: 0 },
+  { id: 14, pack: "Jack Pack", name: "Turdboi420", image: "14.png", chance: 2.5, owned: 0 },
+  { id: 15, pack: "Jack Pack", name: "Banana Warfare", image: "15.png", chance: 2.5, owned: 0 },
+  { id: 16, pack: "Jack Pack", name: "Count jackular", image: "16.png", chance: 2.5, owned: 0 },
+  { id: 17, pack: "Jack Pack", name: "Ducks with guns", image: "17.png", chance: 2.5, owned: 0 },
+  { id: 18, pack: "Jack Pack", name: "Hacker trolling", image: "18.png", chance: 2.5, owned: 0 },
+  { id: 19, pack: "Jack Pack", name: "play button saga", image: "19.png", chance: 2.5, owned: 0 },
+  { id: 20, pack: "Jack Pack", name: "Captain kong", image: "20.png", chance: 2.5, owned: 0 },
+  { id: 21, pack: "Jack Pack", name: "editor becky", image: "21.png", chance: 2.5, owned: 0 },
+  { id: 22, pack: "Jack Pack", name: "editor kai", image: "22.png", chance: 2.5, owned: 0 },
+  { id: 23, pack: "Jack Pack", name: "Jack & Becky", image: "23.png", chance: 2.5, owned: 0 },
+  { id: 24, pack: "Jack Pack", name: "JacksucksatMc", image: "24.png", chance: 2.5, owned: 0 },
+  { id: 25, pack: "Jack Pack", name: "pink hair Jack", image: "25.png", chance: 2.5, owned: 0 },
+  { id: 26, pack: "Jack Pack", name: "my ultimate youtube goal", image: "26.png", chance: 2.5, owned: 0 },
+  { id: 27, pack: "Jack Pack", name: "Traffic Cone Becky (Signed!)", image: "27.png", chance: 2.5, owned: 0 },
+  { id: 28, pack: "Jack Pack", name: "100m award in space", image: "28.png", chance: 2.5, owned: 0 },
+  { id: 29, pack: "Jack Pack", name: "the attic tour", image: "29.png", chance: 2.5, owned: 0 },
+  { id: 30, pack: "Jack Pack", name: "big daddy (rare)", image: "30.png", chance: 2.5, owned: 0 },
 
-    { id: 31, name: "jack humping plant", image: "31.png", chance: 1.0, owned: 0 },
-    { id: 32, name: "jack on a unicycle", image: "32.png", chance: 1.0, owned: 0 },
-    { id: 33, name: "jackerpillar", image: "33.png", chance: 1.0, owned: 0 },
-    { id: 34, name: "Jackerpillar (rare)", image: "34.png", chance: 1.0, owned: 0 },
-    { id: 35, name: "poor jack", image: "35.png", chance: 1.0, owned: 0 },
-    { id: 36, name: "swirly face", image: "36.png", chance: 1.0, owned: 0 },
-    { id: 37, name: "i dont even like champagne", image: "37.png", chance: 1.0, owned: 0 },
-    { id: 38, name: "toilet mutant jack (rare)", image: "38.png", chance: 1.0, owned: 0 },
-    { id: 39, name: "the wee wee bush (rare)", image: "39.png", chance: 1.0, owned: 0 },
-    { id: 40, name: "#TOILETGANG", image: "40.png", chance: 1.0, owned: 0 },
-    { id: 41, name: "jack humping plant (rare)", image: "41.png", chance: 1.0, owned: 0 },
-    { id: 42, name: "celebrating with the gang<3", image: "42.png", chance: 1.0, owned: 0 },
+  { id: 31, pack: "Jack Pack", name: "jack humping plant", image: "31.png", chance: 0.85, owned: 0 },
+  { id: 32, pack: "Jack Pack", name: "jack on a unicycle", image: "32.png", chance: 0.85, owned: 0 },
+  { id: 33, pack: "Jack Pack", name: "jackerpillar", image: "33.png", chance: 0.85, owned: 0 },
+  { id: 34, pack: "Jack Pack", name: "Jackerpillar (rare)", image: "34.png", chance: 0.85, owned: 0 },
+  { id: 35, pack: "Jack Pack", name: "poor jack", image: "35.png", chance: 0.85, owned: 0 },
+  { id: 36, pack: "Jack Pack", name: "swirly face", image: "36.png", chance: 0.85, owned: 0 },
+  { id: 37, pack: "Jack Pack", name: "i dont even like champagne", image: "37.png", chance: 0.85, owned: 0 },
+  { id: 38, pack: "Jack Pack", name: "toilet mutant jack (rare)", image: "38.png", chance: 0.85, owned: 0 },
+  { id: 39, pack: "Jack Pack", name: "the wee wee bush (rare)", image: "39.png", chance: 0.85, owned: 0 },
+  { id: 40, pack: "Jack Pack", name: "#TOILETGANG", image: "40.png", chance: 0.85, owned: 0 },
+  { id: 41, pack: "Jack Pack", name: "jack humping plant (rare)", image: "41.png", chance: 0.85, owned: 0 },
+  { id: 42, pack: "Jack Pack", name: "celebrating with the gang<3", image: "42.png", chance: 0.85, owned: 0 },
 
-    { id: 43, name: "duck gang", image: "43.png", chance: 0.3125, owned: 0 },
-    { id: 44, name: "beans on toast", image: "44.png", chance: 0.3125, owned: 0 },
-    { id: 45, name: "self portrait", image: "49.png", chance: 0.3125, owned: 0 },
-    { id: 46, name: "i am a rhombus", image: "46.png", chance: 0.3125, owned: 0 },
-    { id: 47, name: "free monies?", image: "47.png", chance: 0.3125, owned: 0 },
-    { id: 48, name: "fufik", image: "48.png", chance: 0.3125, owned: 0 },
-    { id: 49, name: "how rare is your body", image: "50.png", chance: 0.3125, owned: 0 },
-    { id: 50, name: "disappointed ksi", image: "51.png", chance: 0.3125, owned: 0 },
+  { id: 43, pack: "Jack Pack", name: "duck gang", image: "43.png", chance: 0.55, owned: 0 },
+  { id: 44, pack: "Jack Pack", name: "beans on toast", image: "44.png", chance: 0.55, owned: 0 },
+  { id: 45, pack: "Jack Pack", name: "self portrait", image: "49.png", chance: 0.55, owned: 0 },
+  { id: 46, pack: "Jack Pack", name: "i am a rhombus", image: "46.png", chance: 0.55, owned: 0 },
+  { id: 47, pack: "Jack Pack", name: "free monies?", image: "47.png", chance: 0.55, owned: 0 },
+  { id: 48, pack: "Jack Pack", name: "fufik", image: "48.png", chance: 0.55, owned: 0 },
+  { id: 49, pack: "Jack Pack", name: "how rare is your body", image: "50.png", chance: 0.55, owned: 0 },
+  { id: 50, pack: "Jack Pack", name: "disappointed ksi", image: "51.png", chance: 0.55, owned: 0 },
 
-    { id: 51, name: "jack in a pool", image: "45.png", chance: 0.1225, owned: 0 },
-    { id: 52, name: "jacksucks atlife: 10 year anniversary", image: "102.png", chance: 0.1225, owned: 0 },
-    { id: 53, name: "Jacksucks atlife: collectors edition", image: "101.png", chance: 0.1225, owned: 0 },
-    { id: 54, name: "RARE unsigned traffic cone becky card", image: "100.png", chance: 0.1225, owned: 0 },
-    { id: 55, name: "Signed RARE wee wee bush with new signature + redditor name (holo)", image: "103.jpeg", chance: 0.01, owned: 0 }
+  { id: 51, pack: "Jack Pack", name: "jack in a pool", image: "45.png", chance: 0.3, owned: 0 },
+  { id: 52, pack: "Jack Pack", name: "jacksucks atlife: 10 year anniversary", image: "102.png", chance: 0.3, owned: 0 },
+  { id: 53, pack: "Jack Pack", name: "Jacksucks atlife: collectors edition", image: "101.png", chance: 0.3, owned: 0 },
+  { id: 54, pack: "Jack Pack", name: "RARE unsigned traffic cone becky card", image: "100.png", chance: 0.3, owned: 0 },
+  { id: 55, pack: "Jack Pack", name: "Signed RARE wee wee bush with new signature + redditor name (holo)", image: "103.png", chance: 0.1, owned: 0 },
+
+  { id: 56, pack: "Jack Pack 2", name: "Cybermxn", image: "jp1.png", chance: 0.45, owned: 0 },
+  { id: 57, pack: "Jack Pack 2", name: "Cybermxn rare (Signed)", image: "jp2.png", chance: 0.29, owned: 0 },
+  { id: 58, pack: "Jack Pack 2", name: "Just Alfie", image: "jp3.png", chance: 0.45, owned: 0 },
+  { id: 59, pack: "Jack Pack 2", name: "Just Alfie rare (signed)", image: "jp4.png", chance: 0.29, owned: 0 },
+  { id: 60, pack: "Jack Pack 2", name: "DeadSubdoc", image: "jp5.png", chance: 0.45, owned: 0 },
+  { id: 61, pack: "Jack Pack 2", name: "deadsubdoc rare (signed)", image: "jp6.png", chance: 0.29, owned: 0 },
+  { id: 62, pack: "Jack Pack 2", name: "tome41111", image: "jp7.png", chance: 0.45, owned: 0 },
+  { id: 63, pack: "Jack Pack 2", name: "PTSD tome41111 (signed)", image: "jp8.png", chance: 0.45, owned: 0 },
+  { id: 64, pack: "Jack Pack 2", name: "Jesssucksatlife (kongrats)", image: "jp9.png", chance: 0.45, owned: 0 },
+  { id: 65, pack: "Jack Pack 2", name: "jesssucks atlife <sup>(and kong)</sup> (signed)", image: "jp10.png", chance: 0.45, owned: 0 },
+  { id: 66, pack: "Jack Pack 2", name: "lifesucks atstuff", image: "jp11.png", chance: 0.45, owned: 0 },
+  { id: 67, pack: "Jack Pack 2", name: "lifesucks atamogus (signed)", image: "jp12.png", chance: 0.45, owned: 0 },
+  { id: 68, pack: "Jack Pack 2", name: "Zachechano", image: "jp13.png", chance: 0.45, owned: 0 },
+  { id: 69, pack: "Jack Pack 2", name: "King-Echano (signed)", image: "jp14.png", chance: 0.45, owned: 0 },
+  { id: 70, pack: "Jack Pack 2", name: "Vast-Specific2875", image: "jp15.png", chance: 0.45, owned: 0 },
+  { id: 71, pack: "Jack Pack 2", name: "Jack (signed)", image: "jp16.png", chance: 0.45, owned: 0 },
+  { id: 72, pack: "Jack Pack 2", name: "Jegg plant", image: "jp17.png", chance: 0.45, owned: 0 },
+  { id: 73, pack: "Jack Pack 2", name: "jeggs", image: "jp18.png", chance: 0.45, owned: 0 },
+  { id: 74, pack: "Jack Pack 2", name: "jeggs vs jegglants", image: "jp19.png", chance: 0.45, owned: 0 },
+  { id: 75, pack: "Jack Pack 2", name: "packaged by rick card", image: "jp20.png", chance: 0.45, owned: 0 },
+  { id: 76, pack: "Jack Pack 2", name: "The ultimate card (legendary) (signed by everyone)", image: "jp21.png", chance: 0.29, owned: 0 },
+  { id: 77, pack: "Jack Pack 2", name: "Daxthescammer (rare) (signed)", image: "jp23.png", chance: 0.29, owned: 0 }
 ];
 
 const TOTAL_CARDS = cards.length;
@@ -586,22 +633,43 @@ function openCatalog(){
     catalogGrid.innerHTML = ''
 
     let unlocked = 0
+    const sections = []
+    const sectionMap = new Map()
 
     cards.forEach(card=>{
         if(card.owned > 0) unlocked++
 
+        const packName = card.pack || 'Jack Pack'
+        if(!sectionMap.has(packName)){
+            const section = document.createElement('div')
+            section.className = 'catalogSection'
+
+            const heading = document.createElement('div')
+            heading.className = 'catalogSectionTitle'
+            heading.textContent = packName
+
+            const grid = document.createElement('div')
+            grid.className = 'catalogSectionGrid'
+
+            section.appendChild(heading)
+            section.appendChild(grid)
+            sectionMap.set(packName, grid)
+            sections.push(section)
+        }
+
         const div = document.createElement('div')
         div.className = 'catalogCard'
 
-        // Pure player discovery logic: if unowned, it shows question.png, period.
+        // if unowned, it shows question.png
         div.innerHTML = `
             <img src="${card.owned === 0 ? 'question.png' : card.image}">
             <div class="catalogName">${card.name}</div>
             <div class="catalogOwned">x${card.owned}</div>
         `
-        catalogGrid.appendChild(div)
+        sectionMap.get(packName).appendChild(div)
     })
 
+    sections.forEach(section=>catalogGrid.appendChild(section))
     catalogCount.innerHTML = `${unlocked} / ${TOTAL_CARDS} UNLOCKED`
 }
 
